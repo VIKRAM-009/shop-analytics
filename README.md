@@ -143,7 +143,7 @@ shop_analytics/
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/<your-username>/shop-analytics.git
+git clone https://github.com/VIKRAM-009/shop-analytics.git
 cd shop-analytics
 
 python -m venv .venv
