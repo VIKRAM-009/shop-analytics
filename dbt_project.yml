@@ -1,0 +1,61 @@
+name: 'shop_analytics'
+version: '1.0.0'
+config-version: 2
+
+profile: 'shop_analytics'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+vars:
+  # Orders with these statuses are excluded from revenue
+  excluded_order_statuses: ['cancelled', 'returned']
+
+models:
+  shop_analytics:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: ephemeral
+    marts:
+      +materialized: table
+      core:
+        +schema: core
+      finance:
+        +schema: finance
+
+seeds:
+  shop_analytics:
+    +schema: raw
+    raw_customers:
+      +column_types:
+        customer_id: integer
+    raw_orders:
+      +column_types:
+        order_id: integer
+        customer_id: integer
+        order_date: date
+    raw_order_items:
+      +column_types:
+        order_item_id: integer
+        order_id: integer
+        product_id: integer
+        quantity: integer
+    raw_products:
+      +column_types:
+        product_id: integer
+        price_cents: integer
+    raw_payments:
+      +column_types:
+        payment_id: integer
+        order_id: integer
+        amount_cents: integer

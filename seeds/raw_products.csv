@@ -1,0 +1,13 @@
+product_id,product_name,category,price_cents
+1,Wireless Mouse,electronics,1999
+2,Mechanical Keyboard,electronics,8999
+3,USB-C Hub,electronics,3499
+4,Coffee Mug,home,1299
+5,Desk Lamp,home,2999
+6,Notebook A5,stationery,499
+7,Gel Pens (10),stationery,899
+8,Backpack,accessories,5999
+9,Water Bottle,accessories,1799
+10,Monitor Stand,home,4599
+11,Webcam HD,electronics,6499
+12,Sticky Notes,stationery,299

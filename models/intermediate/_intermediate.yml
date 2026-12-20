@@ -1,0 +1,7 @@
+version: 2
+
+models:
+  - name: int_order_items_enriched
+    description: Order line items with product name, category, unit price and line total.
+  - name: int_payments_pivoted_to_orders
+    description: Payments rolled up to order grain, pivoted by payment method.

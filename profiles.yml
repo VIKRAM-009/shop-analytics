@@ -1,0 +1,16 @@
+# Local profile using DuckDB (no server needed).
+# dbt looks here because you run commands from this folder
+# (or set DBT_PROFILES_DIR=.).
+shop_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: shop_analytics.duckdb
+      schema: main
+      threads: 4
+    prod:
+      type: duckdb
+      path: shop_analytics_prod.duckdb
+      schema: main
+      threads: 4

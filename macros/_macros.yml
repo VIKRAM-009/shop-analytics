@@ -1,0 +1,20 @@
+version: 2
+
+macros:
+  - name: cents_to_currency
+    description: Converts an integer amount in cents to a decimal currency amount.
+    arguments:
+      - name: column_name
+        type: string
+        description: Column or expression holding cents.
+      - name: precision
+        type: integer
+        description: Decimal places to round to (default 2).
+  - name: surrogate_key
+    description: Builds an md5 hash key from a list of columns.
+    arguments:
+      - name: columns
+        type: list[string]
+        description: Column names to hash together.
+  - name: generate_schema_name
+    description: Controls custom schema naming per target (dev vs prod).

@@ -1,0 +1,13 @@
+version: 2
+
+seeds:
+  - name: raw_customers
+    description: Raw customer records exported from the shop's app database.
+  - name: raw_orders
+    description: One row per order placed in the shop.
+  - name: raw_order_items
+    description: Line items belonging to orders.
+  - name: raw_products
+    description: Product catalogue with list prices in cents.
+  - name: raw_payments
+    description: Payments made against orders; an order may have several payments.

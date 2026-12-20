@@ -1,0 +1,8 @@
+snapshots:
+  - name: products_snapshot
+    relation: ref('stg_products')
+    description: Type-2 history of product prices and categories.
+    config:
+      unique_key: product_id
+      strategy: check
+      check_cols: ['price_cents', 'category', 'product_name']

@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: fct_daily_revenue
+    description: Daily revenue from revenue-eligible orders, with month-to-date running total.
+    columns:
+      - name: order_date
+        data_tests: [unique, not_null]
+      - name: revenue
+        data_tests: [is_positive]
+
+  - name: fct_monthly_revenue_by_category
+    description: Monthly revenue and units sold per product category.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: ['revenue_month', 'category']
+
+exposures:
+  - name: revenue_dashboard
+    label: Revenue Dashboard
+    type: dashboard
+    maturity: medium
+    description: Finance team's daily and monthly revenue dashboard.
+    depends_on:
+      - ref('fct_daily_revenue')
+      - ref('fct_monthly_revenue_by_category')
+      - ref('dim_customers')
+    owner:
+      name: Analytics Team

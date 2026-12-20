@@ -1,0 +1,83 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: One row per order with totals, payment breakdown and a revenue flag.
+    config:
+      contract:
+        enforced: false
+    columns:
+      - name: order_id
+        description: Primary key.
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+      - name: order_total
+        description: Sum of line totals (quantity x unit price).
+        data_tests: [is_positive]
+      - name: amount_paid
+        description: Sum of all payments for the order.
+      - name: is_revenue_order
+        description: False for statuses listed in var('excluded_order_statuses').
+        data_tests: [not_null]
+
+  - name: fct_order_items
+    description: Incremental fact table, one row per order line item.
+    columns:
+      - name: order_item_id
+        data_tests: [unique, not_null]
+      - name: line_total
+        data_tests: [is_positive]
+
+  - name: dim_customers
+    description: One row per customer with order history and lifetime value.
+    columns:
+      - name: customer_key
+        description: Surrogate key (md5 of customer_id).
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests: [unique, not_null]
+      - name: lifetime_value
+        description: Total value of non-cancelled, non-returned orders.
+        data_tests:
+          - is_positive:
+              arguments:
+                allow_zero: true
+      - name: customer_tier
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['gold', 'silver', 'bronze', 'prospect']
+
+  - name: dim_products
+    description: One row per product with sales performance.
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+
+unit_tests:
+  - name: test_customer_tier_logic
+    description: Customers are tiered by lifetime value.
+    model: dim_customers
+    given:
+      - input: ref('stg_customers')
+        rows:
+          - {customer_id: 1, full_name: 'A', email: 'a@x.com', country_code: 'IN', signup_date: '2024-01-01'}
+          - {customer_id: 2, full_name: 'B', email: 'b@x.com', country_code: 'IN', signup_date: '2024-01-01'}
+          - {customer_id: 3, full_name: 'C', email: 'c@x.com', country_code: 'IN', signup_date: '2024-01-01'}
+          - {customer_id: 4, full_name: 'D', email: 'd@x.com', country_code: 'IN', signup_date: '2024-01-01'}
+      - input: ref('fct_orders')
+        rows:
+          - {customer_id: 1, order_date: '2025-01-01', order_total: 600, is_revenue_order: true}
+          - {customer_id: 2, order_date: '2025-01-01', order_total: 250, is_revenue_order: true}
+          - {customer_id: 3, order_date: '2025-01-01', order_total: 900, is_revenue_order: false}
+    expect:
+      rows:
+        - {customer_id: 1, lifetime_value: 600, customer_tier: 'gold'}
+        - {customer_id: 2, lifetime_value: 250, customer_tier: 'silver'}
+        - {customer_id: 3, lifetime_value: 0,   customer_tier: 'bronze'}
+        - {customer_id: 4, lifetime_value: 0,   customer_tier: 'prospect'}
