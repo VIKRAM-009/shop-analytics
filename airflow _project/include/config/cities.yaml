@@ -1,0 +1,18 @@
+# Cities the pipeline collects weather for.
+# Add or remove a city here: the ingest DAG maps one task per city automatically.
+cities:
+  - { name: London,    country: GB, latitude: 51.5072,  longitude: -0.1276 }
+  - { name: New York,  country: US, latitude: 40.7128,  longitude: -74.0060 }
+  - { name: New Delhi, country: IN, latitude: 28.6139,  longitude: 77.2090 }
+  - { name: Mumbai,    country: IN, latitude: 19.0760,  longitude: 72.8777 }
+  - { name: Tokyo,     country: JP, latitude: 35.6762,  longitude: 139.6503 }
+  - { name: Sydney,    country: AU, latitude: -33.8688, longitude: 151.2093 }
+  - { name: Dubai,     country: AE, latitude: 25.2048,  longitude: 55.2708 }
+  - { name: Berlin,    country: DE, latitude: 52.5200,  longitude: 13.4050 }
+
+# A day is flagged as extreme weather when any threshold is crossed.
+thresholds:
+  heat_c: 35          # daily max temperature at or above
+  cold_c: -10         # daily min temperature at or below
+  wind_kmh: 60        # max hourly wind speed at or above
+  precipitation_mm: 50  # daily total precipitation at or above
