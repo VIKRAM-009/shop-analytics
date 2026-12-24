@@ -5,3 +5,6 @@ logs/
 *.duckdb.wal
 .venv/
 .user.yml
+
+# Separate project with its own repo (github.com/VIKRAM-009/weather-airflow)
+airflow _project/
